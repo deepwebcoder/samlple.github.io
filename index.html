@@ -1,713 +1,448 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
-    <title>GP office</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panchayat Sachiv | Repository</title>
 
-    <!-- Favicon --> 
-    <link href="img/favicon.ico" rel="icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Quicksand:wght@600;700&display=swap" rel="stylesheet"> 
+    <style>
+        :root {
+            --rp-navy: #102b4e;
+            --rp-blue: #1769aa;
+            --rp-blue-light: #eaf3fc;
+            --rp-text: #243247;
+            --rp-muted: #68778b;
+            --rp-border: #e4eaf1;
+            --rp-bg: #f4f7fb;
+            --rp-white: #ffffff;
+            --rp-shadow: 0 8px 24px rgba(20, 48, 80, .07);
+        }
 
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+        *, *::before, *::after { box-sizing: border-box; }
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+        body {
+            margin: 0;
+            background: var(--rp-bg);
+            color: var(--rp-text);
+            font-family: Inter, "Noto Sans Devanagari", sans-serif;
+            font-size: 14px;
+        }
 
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+        .rp-page {
+            width: min(1440px, 100%);
+            margin: 0 auto;
+            padding: 22px clamp(12px, 2.2vw, 30px) 42px;
+        }
 
-    <!-- Template Stylesheet -->
-    <link href="css/style.css" rel="stylesheet">
+        .rp-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 27px 30px;
+            margin-bottom: 22px;
+            color: #fff;
+            border-radius: 18px;
+            background: linear-gradient(115deg, #102b4e 0%, #155b96 65%, #2183bd 100%);
+            box-shadow: 0 12px 28px rgba(16, 43, 78, .18);
+        }
+
+        .rp-hero:after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            right: -55px;
+            top: -115px;
+            border: 35px solid rgba(255,255,255,.08);
+            border-radius: 50%;
+        }
+
+        .rp-hero-content { position: relative; z-index: 1; }
+        .rp-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 11px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 30px;
+            background: rgba(255,255,255,.10);
+            color: #eaf5ff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+        .rp-hero h1 {
+            margin: 0 0 7px;
+            font-size: clamp(24px, 3vw, 34px);
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+        .rp-hero p {
+            max-width: 720px;
+            margin: 0;
+            color: #e1edf8;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .rp-section { margin-top: 25px; }
+        .rp-section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 0 13px;
+        }
+        .rp-section-heading h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            color: var(--rp-navy);
+            font-size: 18px;
+            font-weight: 800;
+        }
+        .rp-section-heading h2 i {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--rp-blue-light);
+            color: var(--rp-blue);
+            font-size: 15px;
+        }
+        .rp-section-note { color: var(--rp-muted); font-size: 12px; }
+
+        .rp-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+        }
+        .rp-grid-main {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr .8fr;
+            gap: 15px;
+            align-items: start;
+        }
+
+        .rp-card {
+            min-width: 0;
+            padding: 18px;
+            border: 1px solid var(--rp-border);
+            border-radius: 14px;
+            background: var(--rp-white);
+            box-shadow: var(--rp-shadow);
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+        .rp-card:hover {
+            transform: translateY(-3px);
+            border-color: #cbdced;
+            box-shadow: 0 13px 30px rgba(20, 48, 80, .11);
+        }
+        .rp-card-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding-bottom: 13px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #edf1f6;
+        }
+        .rp-card-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 39px;
+            width: 39px;
+            height: 39px;
+            border-radius: 11px;
+            background: var(--rp-blue-light);
+            color: var(--rp-blue);
+            font-size: 16px;
+        }
+        .rp-card-title h3 {
+            margin: 0;
+            color: var(--rp-navy);
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .rp-card-title small {
+            display: block;
+            margin-top: 3px;
+            color: var(--rp-muted);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .rp-links { display: grid; gap: 2px; }
+        .rp-link {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 8px 7px;
+            border-radius: 8px;
+            color: #34465c;
+            font-size: 13px;
+            line-height: 1.45;
+            text-decoration: none;
+            transition: background .18s ease, color .18s ease, padding .18s ease;
+        }
+        .rp-link:before {
+            content: "\f105";
+            margin-top: 1px;
+            color: #5d91c2;
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+        }
+        .rp-link:hover {
+            padding-left: 11px;
+            background: #f0f6fc;
+            color: #075da3;
+        }
+
+        .rp-card-accent {
+            background: linear-gradient(180deg, #fff 0%, #f9fbfe 100%);
+        }
+        .rp-portal-list .rp-link:before { content: "\f35d"; }
+        .rp-download-list .rp-link:before { content: "\f1c1"; }
+        .rp-fill-list .rp-link:before { content: "\f044"; }
+
+        .rp-subheading {
+            margin: 14px 0 7px;
+            padding-top: 12px;
+            border-top: 1px solid #edf1f6;
+            color: #52657b;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+        }
+        .rp-subheading:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+        .rp-card-header {
+            margin: -18px -18px 12px;
+            padding: 13px 17px;
+            border-radius: 14px 14px 0 0;
+            background: linear-gradient(100deg, #123b66, #1769aa);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+        }
+        .rp-card-header i { margin-right: 8px; color: #cfe8ff; }
+
+        .rp-footer-note {
+            margin-top: 25px;
+            padding: 13px 16px;
+            border: 1px solid #dce8f4;
+            border-radius: 12px;
+            background: #edf5fc;
+            color: #4d6279;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1100px) {
+            .rp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .rp-grid-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .rp-grid-main .rp-card:last-child { grid-column: 1 / -1; }
+        }
+        @media (max-width: 650px) {
+            .rp-page { padding: 14px 11px 28px; }
+            .rp-hero { padding: 22px 19px; border-radius: 14px; }
+            .rp-grid, .rp-grid-main { grid-template-columns: 1fr; gap: 11px; }
+            .rp-grid-main .rp-card:last-child { grid-column: auto; }
+            .rp-card { padding: 15px; }
+            .rp-card-header { margin: -15px -15px 11px; }
+            .rp-section-heading { align-items: flex-start; flex-direction: column; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *:before, *:after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
 </head>
-
 <body>
-    <!-- Spinner Start -->
-    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="sr-only">Loading...</span>
+
+<main class="rp-page">
+
+    <section class="rp-hero">
+        <div class="rp-hero-content">
+            <div class="rp-eyebrow"><i class="fa-solid fa-folder-open"></i> Panchayat Sachiv Digital Repository</div>
+            <h1>Panchayat Sachiv Repository</h1>
+            <p>पंचायत सचिवों के कार्यों से संबंधित महत्वपूर्ण अधिनियम, नियम, आवेदन-पत्र, प्रारूप, दिशानिर्देश एक ही स्थान पर।</p>
         </div>
-    </div>
-    <!-- Spinner End -->
+    </section>
 
-
-     <!--Topbar Start  --->
-   <div class="container-fluid bg-light p-0 wow fadeIn" data-wow-delay="0.1s">
-        <div class="row gx-0 d-none d-lg-flex">
-            <div class="col-lg-7 px-5 text-start">
-                <div class="h-100 d-inline-flex align-items-center py-3 me-4">
-                    <small class="fa fa-map-marker-alt text-primary me-2"></small>
-                    <small>Vill Kabadharguda 173229, Solan</small>
-                </div>
-                <div class="h-100 d-inline-flex align-items-center py-3">
-                    <small class="far fa-clock text-primary me-2"></small>
-                    <small> gpkabasolan@gmail.com</small>
-                </div>
-            </div>
-            <div class="col-lg-5 px-5 text-end">
-                <div class="h-100 d-inline-flex align-items-center py-3 me-4">
-                    <small class="fa fa-phone-alt text-primary me-2"></small>
-                    <small>+91 9817893816</small>
-                </div>
-                <div class="h-100 d-inline-flex align-items-center"> 
-                    <a class="btn btn-sm-square bg-white text-primary me-1" href="Index.html"><i class="fa fa-home"></i></a>
-                    <a class="btn btn-sm-square bg-white text-primary me-1" href="download.html"><i class="fa fa-download"></i></a>
-                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-linkedin-in"></i></a>
-                    <a class="btn btn-sm-square bg-white text-primary me-0" href=""><i class="fa fa-toolbox"></i></a>
-                </div>
-            </div>
+    <!-- Main reference categories -->
+    <section class="rp-section">
+        <div class="rp-section-heading">
+            <h2><i class="fa-solid fa-book-open"></i> Acts, Services & Guidelines</h2>
+            <span class="rp-section-note">Important reference documents and services</span>
         </div>
-    </div>
-    <!-- Topbar End -->
 
-
-    <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top py-lg-0 px-4 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
-        <a href="index.html" class="navbar-brand p-0">
-            <img class="img-fluid me-3" src="img/icon/icon-0.png" alt="Icon">
-            <h1 class="m-0 text-primary">Kabakalan</h1>
-        </a>
-        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse py-4 py-lg-0" id="navbarCollapse">
-            <div class="navbar-nav ms-auto">
-               <!-- <a href="index.html" class="nav-item nav-link active">Home</a>
-                <a href="about.html" class="nav-item nav-link">About</a>--->
-				
-				<div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">About</a>
-                    <div class="dropdown-menu rounded-0 rounded-bottom m-0">
-                        <a href="PRI.html" class="dropdown-item">PRI's & Officials</a>
-                        <a href="Scheme.html" class="dropdown-item">Schemes</a>
-		        <a href="Goshwara.html" class="dropdown-item">Goshwara</a>
-
-			    
-			    
-                        
-                    </div>
+        <div class="rp-grid">
+            <article class="rp-card">
+                <div class="rp-card-title">
+                    <span class="rp-card-icon"><i class="fa-solid fa-scale-balanced"></i></span>
+                    <div><h3>Judicial</h3><small>न्यायिक कार्य एवं नियम</small></div>
                 </div>
-                
-				
-				
-		          <div class="nav-item dropdown">
-      		
-				   <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Citizen</a>
-                    <div class="dropdown-menu rounded-0 rounded-bottom m-0">
-			    
-		<a href="download.html" class="dropdown-item">Downloads</a>
+                <nav class="rp-links">
+                    <a class="rp-link" href="serviceDoc/trialcases.pdf" target="_blank" rel="noopener">अनुसूची-3 GP संज्ञेय अपराध</a>
+                    <a class="rp-link" href="serviceDoc/JudicialFormat.pdf" target="_blank" rel="noopener">Judicial Form</a>
+                    <a class="rp-link" href="serviceDoc/judicial act.pdf" target="_blank" rel="noopener">Act Section 30 to 76</a>
+                    <a class="rp-link" href="serviceDoc/judicial rule.pdf" target="_blank" rel="noopener">Rules 49 to 95</a>
+                    <a class="rp-link" href="serviceDoc/handbook.pdf" target="_blank" rel="noopener">Handbook</a>
+                </nav>
+            </article>
 
-                        <a href="citizen.html" class="dropdown-item">Publis docs</a>
-						 <a href="notification.html" class="dropdown-item">Notification</a>
-			    
-			    						 <a href="Gallary.html" class="dropdown-item">ImageGallary</a>
+            <article class="rp-card">
+                <div class="rp-card-title">
+                    <span class="rp-card-icon"><i class="fa-solid fa-file-circle-check"></i></span>
+                    <div><h3>Birth & Death</h3><small>जन्म एवं मृत्यु पंजीकरण</small></div>
+                </div>
+                <nav class="rp-links">
+                    <a class="rp-link" href="https://crsorgi.gov.in/circulars.html" target="_blank" rel="noopener">CRS Circulars</a>
+                    <a class="rp-link" href="serviceDoc/birth.php" target="_blank" rel="noopener">Birth Certificate</a>
+                    <a class="rp-link" href="serviceDoc/DeathCertificate.php" target="_blank" rel="noopener">Death Certificate</a>
+                    <a class="rp-link" href="form10.php" target="_blank" rel="noopener">Form-10</a>
+                    <a class="rp-link" href="https://crsorgi.gov.in/web/uploads/download/all_forms_CRS_2019_new.pdf" target="_blank" rel="noopener">RBD Forms</a>
+                </nav>
+            </article>
 
-</diV>
-               
-</diV>
-				
-				
-              <!--  <a href="#" class="nav-item nav-link">Citizen</a> -->
-                <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Reports</a>
-                    <div class="dropdown-menu rounded-0 rounded-bottom m-0">
-                        <a href="works.html" class="dropdown-item">Dev. works</a>
-			    <a href="15thfc.html" class="dropdown-item">15th FC</a>
-                        <a href="https://nrega.nic.in/netnrega/IndexFrame.aspx?lflag=local&District_Code=1311&district_name=SOLAN&state_name=HIMACHAL+PRADESH&state_Code=13&block_name=Solan&block_code=1311005&fin_year=2022-2023&check=1&Panchayat_name=Kaba+Kalan&Panchayat_Code=1311005193" class="dropdown-item">Nrega</a>
-                        <a href="Judicial.html" class="dropdown-item">Judicial</a>
-                        <a href="ration.html" class="dropdown-item">Ration Card</a>
-					
-                    </div>
+            <article class="rp-card">
+                <div class="rp-card-title">
+                    <span class="rp-card-icon"><i class="fa-solid fa-ring"></i></span>
+                    <div><h3>Marriage Registration</h3><small>विवाह पंजीकरण</small></div>
                 </div>
-				
-				
-				<div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">SachivLogin</a>
-                    <div class="dropdown-menu rounded-0 rounded-bottom m-0">
-                       
-	<a href="https://epanchayat.hp.gov.in/" class="dropdown-item" target="blank">E-Parivar</a>
-  <a href="http://crsorgi.gov.in/web/index.php/auth/login" class="dropdown-item" target="blank">Birth & Death</a>
-  <a href="https://g2g.hpepds.com/" class="dropdown-item" target="blank">Ration Card</a>
-  <a href="https://egramswaraj.gov.in/" class="dropdown-item" target="blank"">E-gram swaraj</a>
-  <a href="https://edistrict.hp.gov.in/" class="dropdown-item" target="blank">E- District</a>
-  <a href="https://cmsankalp.hp.gov.in/MIS/Default.aspx?Id=1" class="dropdown-item" target="blank">CM Sankalp</a>
-   <a href="https://onlinerti.hp.gov.in/backend/web/index.php?r=site/login" class="dropdown-item" target="blank">RTI Online</a>
-  <a href="https://auditonline.gov.in/" class="dropdown-item" target="blank">Audit Online</a>
-  <a href="https://mmay.hp.gov.in/" class="dropdown-item" target="blank">MMAY</a>
-<a href="https://sbm.gov.in/sbmphase2/secure/login.aspx" class="dropdown-item" target="blank">SBM</a>
-							
-									    
-  				
-                    </div>
+                <nav class="rp-links">
+                    <a class="rp-link" href="serviceDoc/deletionCertificate.php" target="_blank" rel="noopener">Deletion Certificate</a>
+                    <a class="rp-link" href="serviceDoc/marriagecertificate.php" target="_blank" rel="noopener">Marriage Certificate</a>
+                    <a class="rp-link" href="serviceDoc/Memoofmarriage.pdf" target="_blank" rel="noopener">Marriage Memorandum</a>
+                    <a class="rp-link" href="serviceDoc/Ragistrarofmariage.pdf" target="_blank" rel="noopener">Registrar of Marriages</a>
+                    <a class="rp-link" href="serviceDoc/FeeandAuthrity.pdf" target="_blank" rel="noopener">Fee and Authorities</a>
+                    <a class="rp-link" href="https://dms.hp.gov.in/ViewPDF.aspx?fn=P4IvKYzONr1n5kw8YyGjTmDJVdP0qIwXcIswEWIocKGBIVp2xpL4cp4v0xFCFQ9j&ot=2LiD6ggCMIp9mzvYCQJmrg%3D%3D" target="_blank" rel="noopener">HP marriage Registration act 1996</a>
+                    <a class="rp-link" href="https://dms.hp.gov.in/ViewPDF.aspx?fn=coz9Aj%2BLQzO%2Bh919K6Gce2YBvRFbTPntOf48UuHbdB7W73xjnPiOiId33rFG3Chi&ot=2LiD6ggCMIp9mzvYCQJmrg%3D%3D" target="_blank" rel="noopener">HP marriage Registration Rule 2004</a>
+                </nav>
+            </article>
+
+            <article class="rp-card rp-card-accent">
+                <div class="rp-card-title">
+                    <span class="rp-card-icon"><i class="fa-solid fa-arrow-right-to-bracket"></i></span>
+                    <div><h3>Sachiv Logins</h3><small>मुख्य विभागीय लॉगिन</small></div>
                 </div>
-				
-				
-				
-				
-				
-				
-                <a href="contact.html" class="nav-item nav-link">Contact</a>
-            </div>
-            <a href="Login-page.html" class="btn btn-primary">Login<i class="fa fa-arrow-right ms-3"></i></a>
+                <nav class="rp-links rp-portal-list">
+                    <a class="rp-link" href="https://eparivar.hp.gov.in/" target="_blank" rel="noopener">E-Parivar</a>
+                    <a class="rp-link" href="https://himpanchayat.hp.gov.in/" target="_blank" rel="noopener">Panchayat Proceeding</a>
+                    <a class="rp-link" href="https://samarthpanchayat.gov.in/" target="_blank" rel="noopener">Samarth Panchayat Portal</a>
+                    <a class="rp-link" href="http://dc.crsorgi.gov.in/web/index.php/auth/login" target="_blank" rel="noopener">Birth & Death</a>
+                    <a class="rp-link" href="https://g2g.hpepds.com/" target="_blank" rel="noopener">Ration Card</a>
+                    <a class="rp-link" href="https://egramswaraj.gov.in/" target="_blank" rel="noopener">e-GramSwaraj</a>
+                    <a class="rp-link" href="https://edistrict.hp.gov.in/" target="_blank" rel="noopener">e-District</a>
+                    <a class="rp-link" href="https://cmsankalp.hp.gov.in/MIS/Default.aspx?Id=1" target="_blank" rel="noopener">CM Sankalp</a>
+                    <a class="rp-link" href="https://onlinerti.hp.gov.in/backend/web/index.php?r=site/login" target="_blank" rel="noopener">RTI Online</a>
+                </nav>
+            </article>
         </div>
-    </nav>
-    <!-- Navbar End -->
+    </section>
 
-<!--- marquee Start--->
-													
-	<div class="container-xxl bg-primary facts my-5 py-5 wow fadeInUp" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-12 text-center wow fadeIn" data-wow-delay="0.1s">
-                    
-	<marquee scrolldelay="10" >
-                 <img border="0" src="Images/Headerimg.gif" &nbsp;&nbsp;="" width="30" height="20">
-                              <a href="Gram Sabha/Gramsabha2022-23.pdf"target="_blank">Gram Sabha Dates Year 2022 </a>
-                                  <font class="text2&nbsp;" &nbsp;="" color="Yellow&nbsp;" size="3">&nbsp;
-                                      <img border="0" src="Images/Headerimg.gif" &nbsp;&nbsp;="" width="30" height="20">
-  <a href="Doc/covid-19 apeal.pdf" target="_blank">Covid-19 Apeal from Gram Panchayat </a>
-<img src="Images/Headerimg.gif" alt="" width="30" height="20" /> <a href="Doc/Panchayat Charter Kabakalan.pdf" target="_blank">ग्राम पंचायत चार्ट्रर </a>
-<img src="Images/Headerimg.gif" alt="" width="30" height="20" /> <a href="" target="_blank">Gram Sabha Held on 27/07/2021</a>															      
-															      
-						  
-                                  
-                              </font></a>
-							   
-                            </marquee>
-				
-			</div>
-		</div>
-	</div>
-</div>						  
-    
-													
-<!--- marquee End--->
-
-													
-													
-													
-													
-    <!-- Header Start 
-    <div class="container-fluid bg-dark p-0 mb-5">
-        <!--<div class="row g-0 flex-column-reverse flex-lg-row">
-            <div class="col-lg-4 p-0 wow fadeIn" data-wow-delay="0.1s">
-                <div class="header-bg h-100 d-flex flex-column justify-content-center p-2">
-                   
-<marquee behavior= "scrolldelay" bgcolor="black" direction= "up" scrollamount="2" height="400" width="350px" onmouseover="this.stop();" onmouseout="this.start();" >
-
-
-<strong><img src="Images/Headerimg.gif" alt="" width="25" height="15" /> <a href="Gram Sabha/Gramsabha2022-23.pdf" target="_blank">Gram Sabha Dates Year 2022 </a></strong>.<strong><a href="PDF/Presentation.pdf" target="_blank"></a><br />
-	<br />	
-	
-	
-																      
-<strong><img src="Images/Headerimg.gif" alt="" width="25" height="15" /> <a href="Doc/covid-19 apeal.pdf" target="_blank">Covid-19 Apeal from Gram Panchayat </a></strong>.<strong><a href="PDF/Presentation.pdf" target="_blank"></a><br />
-                 <br />
-            
-	<strong><img src="Images/Headerimg.gif" alt="" width="25" height="15" /> <a href="Doc/Panchayat Charter Kabakalan.pdf" target="_blank">ग्राम पंचायत चार्ट्रर </a></strong>.<strong><a href="PDF/Presentation.pdf" target="_blank"></a><br />
-                 <br />
-         	
-	<img src="Images/Headerimg.gif" alt="" width="25" height="15" /> <a href="" target="_blank">Gram Sabha Held on 27/07/2021</a></strong>.<strong><a href="PDF/Presentation.pdf" target="_blank"></a><br />
-                 <br />
-
-
-
-     </marquee>
-				   
-					
-					
-					<!--<h1 class="display-4 text-light mb-5">Gram Panchayat Kabakalan Development Block Solan (HP)</h1> 
-                    <div class="d-flex align-items-center pt-4 animated slideInDown">
-                        <a href="" class="btn btn-primary py-sm-3 px-3 px-sm-5 me-5">News/Update</a>
-                        <!--<button type="button" class="btn-play" data-bs-toggle="modal"
-                            data-src="https://www.youtube.com/embed/DWRcNpR6Kdc" data-bs-target="#videoModal">
-                            <span></span>
-                        </button>
-                        <h6 class="text-white m-0 ms-4 d-none d-sm-block">Watch Video</h6>
-                    </div>
-                </div>
-            </div> -->
-            <div class="col-lg-12 wow fadeIn" data-wow-delay="0.5s">
-                <div class="owl-carousel header-carousel">
-							 
-		 <div class="owl-carousel-item">
-                       <img class="img-fluid" src="img/days 1.png" alt="">
-				      
-                 </div>
-			  <div class="owl-carousel-item">
-                       <img class="img-fluid" src="img/days 2.png" alt="">
-				      
-                 	</div>
-									 
-									 
-									
-                   <div class="owl-carousel-item">
-                       <img class="img-fluid" src="img/gpdp carsual.png" alt="">
-						      
-                        <!--<img class="img-fluid" src="img/carousel-1.jpg" alt="">-->
-                    </div>
-                  
-                    <div class="owl-carousel-item">
-                        <img class="img-fluid" src="img/carousel-3.jpg" alt="">
-                    </div>
-				<div class="owl-carousel-item">
-                        <img class="img-fluid" src="img/29 subject.png" alt="">
-                    </div>					      
-									      
-									      
-					<div class="owl-carousel-item">
-                        <img class="img-fluid" src="img/carousel-4.jpeg" alt="">
-                    </div>
-									       
-				<div class="owl-carousel-item">
-                        <img class="img-fluid" src="img/9 theme.png" alt="">
-                    </div>						       
-
-								       
-					
-				<!--<div class="owl-carousel-item">
-                        <img class="img-fluid" src="img/poshanmah2022.jpeg" alt="">
-				 </div>-->				      
-					<!--<div class="owl-carousel-item">
-                        <img class="img-fluid" src="img/carousel-5.png" alt="">
-                    </div>-->				      
-									      
-					
-                </div>
-            </div>
+    <!-- Schemes and portals -->
+    <section class="rp-section">
+        <div class="rp-section-heading">
+            <h2><i class="fa-solid fa-landmark"></i> Schemes, Departments & Portals</h2>
+            <span class="rp-section-note">Government websites and login portals</span>
         </div>
-    </div>
-    <!-- Header End -->
 
+        <div class="rp-grid">
+            <article class="rp-card">
+                <div class="rp-card-title">
+                    <span class="rp-card-icon"><i class="fa-solid fa-clipboard-list"></i></span>
+                    <div><h3>RTI</h3><small>सूचना का अधिकार</small></div>
+                </div>
+                <nav class="rp-links">
+                    <a class="rp-link" href="serviceDoc/RTi.pdf" target="_blank" rel="noopener">Designated Officer</a>
+                    <a class="rp-link" href="https://onlinerti.hp.gov.in/backend/web/index.php?r=site/login" target="_blank" rel="noopener">RTI Online Portal</a>
+                </nav>
+                <div class="rp-subheading">SBM – स्वच्छ भारत मिशन</div>
+                <nav class="rp-links">
+                    <a class="rp-link" href="https://sbm.gov.in/sbmgdashboard/statesdashboard.aspx" target="_blank" rel="noopener">SBM ODF+ Dashboard</a>
+                    <a class="rp-link" href="https://swachhbharatmission.gov.in/sbmcms/index.htm" target="_blank" rel="noopener">SBM Portal</a>
+                </nav>
+            </article>
 
-    <!-- Video Modal Start -->
-    <div class="modal modal-video fade" id="videoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content rounded-0">
-                <div class="modal-header">
-                    <h3 class="modal-title" id="exampleModalLabel">Youtube Video</h3>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <article class="rp-card">
+                <div class="rp-card-title">
+                    <span class="rp-card-icon"><i class="fa-solid fa-house-chimney"></i></span>
+                    <div><h3>Awaas Yojana</h3><small>आवास योजनाएं</small></div>
                 </div>
-                <div class="modal-body">
-                    <!-- 16:9 aspect ratio -->
-                    <div class="ratio ratio-16x9">
-                        <iframe class="embed-responsive-item" src="" id="video" allowfullscreen allowscriptaccess="always"
-                            allow="autoplay"></iframe>
-                    </div>
+                <nav class="rp-links">
+                    <a class="rp-link" href="https://pmayg.nic.in/netiayHome/home.aspx" target="_blank" rel="noopener">PMAY-G Website</a>
+                    <a class="rp-link" href="PMAY guidline" target="_blank" rel="noopener">PMAY-G Guideline</a>
+                    <a class="rp-link" href="serviceDoc/NOTIFICTAION (MMAY) 22 march 22.pdf" target="_blank" rel="noopener">MMAY Guideline 22/03/2022</a>
+                </nav>
+
+                <div class="rp-card-title mt-3">
+                    <span class="rp-card-icon"><i class="fa-solid fa-briefcase"></i></span>
+                    <div><h3>VB GRAM G</h3><small> </small></div>
                 </div>
-            </div>
+                <nav class="rp-links">
+                    <a class="rp-link" href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank" rel="noopener">VB GRAM G Website</a>
+                    <a class="rp-link" href="serviceDoc/vbgramg.pdf" target="_blank" rel="noopener">form 1 and 4</a>
+                </nav>
+            </article>
+
+            <article class="rp-card">
+                <div class="rp-card-title">
+                    <span class="rp-card-icon"><i class="fa-solid fa-id-card"></i></span>
+                    <div><h3>Ration Card</h3><small>राशन कार्ड सेवाएं</small></div>
+                </div>
+                <nav class="rp-links">
+                    <a class="rp-link" href="https://epds.co.in/RC_TEST.aspx" target="_blank" rel="noopener">Print Your Ration Card</a>
+                    <a class="rp-link" href="downloads/RationCard.pdf" target="_blank" rel="noopener">Ration Card Updation Form</a>
+                    <a class="rp-link" href="downloads/RationCardapp.pdf" target="_blank" rel="noopener">Ration Card Application Form</a>
+                    <a class="rp-link" href="https://www.bankbazaar.com/ration-card/types-of-ration-card.html" target="_blank" rel="noopener">Types of Ration Card in India</a>
+                </nav>
+            </article>
+
+            <article class="rp-card rp-card-accent">
+                <div class="rp-card-title">
+                    <span class="rp-card-icon"><i class="fa-solid fa-chart-line"></i></span>
+                    <div><h3>Sachiv Logins-2</h3><small>अन्य महत्वपूर्ण पोर्टल</small></div>
+                </div>
+                <nav class="rp-links rp-portal-list">
+                    <a class="rp-link" href="https://auditonline.gov.in/" target="_blank" rel="noopener">Audit Online</a>
+                    <a class="rp-link" href="https://mmay.hp.gov.in/" target="_blank" rel="noopener">MMAY</a>
+                    <a class="rp-link" href="https://sbm.gov.in/sbmphase2/secure/login.aspx" target="_blank" rel="noopener">SBM Login</a>
+                    <a class="rp-link" href="https://himkosh.nic.in/SNASparsh/Default.aspx" target="_blank" rel="noopener">SNA-SPARSH</a>
+                    <a class="rp-link" href="https://pai.gov.in/" target="_blank" rel="noopener">PAI Portal</a>
+                    <a class="rp-link" href="https://meetingonline.gov.in/homepage" target="_blank" rel="noopener">Nirnay Portal</a>
+                    <a class="rp-link" href="https://gpdp.nic.in/" target="_blank" rel="noopener">GPDP</a>
+                    <a class="rp-link" href="https://sso.gem.gov.in/ARXSSO/oauth/doLogin" target="_blank" rel="noopener">GeM Login</a>
+                </nav>
+            </article>
         </div>
-    </div>
-    <!-- Video Modal End -->
+    </section>
 
-
-    
-
-
-    
-
-    <!-- Service Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <div class="row g-5 mb-5 wow fadeInUp" data-wow-delay="0.1s">
-                <!-- <div class="col-lg-6">
-                    <li><span class="text-primary me-2">#</span>Our Services</li>
-                   <h1 class="display-5 mb-0">Special Services For <span class="text-primary">Zoofari</span> Visitors</h1>
-                </div>
-                <div class="col-lg-6">
-                    <div class="bg-primary h-100 d-flex align-items-center py-4 px-4 px-sm-5">
-                        <i class="fa fa-3x fa-mobile-alt text-white"></i>
-                        <div class="ms-4">
-                            <p class="text-white mb-0">Call for more info</p>
-                            <h2 class="text-white mb-0">+012 345 6789</h2>
-                        </div>
-                    </div>
-                </div>
-            </div>-->
-			
-			<style>
-			.newanchor{ color:Black;}
-			</style>
-            <div class="row gy-5 gx-4">
-                <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <img class="img-fluid mb-3" src="img/icon/ic.jpg" alt="Icon">
-                    <h5 class="mb-3">Judicial</h5>
-				
-
-	  
-	   
-				    
-				    
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i> <a href="Judicial.html" class="newanchor" target="blank">GP Cases</a>
-				
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Judicial/trialcases.pdf" class="newanchor" target="blank">GP Level Sections list</a>
-					
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Judicial/JudicialFormat.pdf" class="newanchor" target="blank">judicial Form</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Judicial/judicial act.pdf" class="newanchor" target="blank">Act Sec. 30 to 76</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i> <a href="Judicial/judicial rule.pdf" class="newanchor" target="blank">Rule 49 to 95</a>
-
-    </div>
-          <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <img class="img-fluid mb-3" src="img/icon/icon-3.jpg" alt="Icon">
-                    <h5 class="mb-3">Birth & Death</h5>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://crsorgi.gov.in/circulars.html" class="newanchor" target="blank">Circulars</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Certificate/birth.html" class="newanchor" target="blank">Birth Certificate</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Certificate/DeathCertificate.html" class="newanchor" target="blank">Death Certificate</a>
-      
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Certificate/form10.html" class="newanchor" target="blank">FOrm-10</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://crsorgi.gov.in/web/uploads/download/all_forms_CRS_2019_new.pdf" class="newanchor" target="blank">RBD Forms</a>
-
-<!--<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://crsorgi.gov.in/web/uploads/download/Procedure_for_B_&_D_Registration.pdf" class="newanchor" target="blank">Requisite Document</a>-->
-
-					
-				
-				</div>
-				
-				
-				
-				
-                <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <img class="img-fluid mb-3" src="img/icon/icon-4.png" alt="Icon">
-                    <h5 class="mb-3"></h5>
-
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://nsap.nic.in/statedashboard.do?method=intialize" class="newanchor" target="blank">Pensioner</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://pmkisan.gov.in/Rpt_BeneficiaryStatus_pub.aspx" class="newanchor" target="blank">PM Kisan Beneficiaries</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://ejalshakti.gov.in/JJM/JJM/Public/Profile/VillageProfile.aspx?stateid=q53ik1Uvpq8%3d&districtid=F%2fL69Bf46ZM%3d&blockid=ylZu4XxWS7o%3d&panchayatid=lDn1BSRI0Xc%3d&villageid=Pt0Jz3VMcdY%3d" target="blank">JJM Dashboard</a>
-
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://nrlm.gov.in/shgOuterReports.do?methodName=showBlockPage&encd=1311" class="newanchor" target="blank">SHGs (NRLM)</a>
-
-				    
-				    </div>
-                
-				<div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
-                    <img class="img-fluid mb-3" src="img/icon/icon-5.png" alt="Icon">
-                    <h5 class="mb-3">Marriage Registration</h5>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Certificate/deletionCertificate.html" class="newanchor" target="blank">Deletion Certificate</a>
-<!--<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Doc/marriageCertificate fillable.pdf" class="newanchor" target="blank">Marriage Certi.Fillable</a>-->
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Certificate/marriagecertificate.html" class="newanchor" target="blank">Marriage Certificate</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Doc/Memo of marriage.pdf" class="newanchor" target="blank">Marriage Memorandum</a>
-
-
- 
-
-                </div>
-                
-				<div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <img class="img-fluid mb-3" src="img/icon/icon-6.png" alt="Icon">
-                    <h5 class="mb-3">Ration Card</h5>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Certificate/Surreder_deletion certi.pdf" class="newanchor" target="blank">Surr./Del. Certificate</a>
- <h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://epds.co.in/RC_TEST.aspx" class="newanchor" target="blank">Print Ration Card</a>
-
- </div>
-				
-				
-				
-                <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <img class="img-fluid mb-3" src="img/icon/population.png" alt="Icon">
-                    <h5 class="mb-3">Human Resource</h5>
-
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="pariwar.html " class="newanchor" target="blank">Human Resource</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="http://esomsa.hp.gov.in/sites/default/files/1458716681.pdf" class="newanchor" target="blank">Sc Concentrated Vill.</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://etrace.in/census/village/" class="newanchor" target="blank">Village census</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://secc.gov.in/homePageLgd.htm" class="newanchor" target="blank">LGD wise SECC</a>
-				    
-				    
-				    </div>
-                <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <img class="img-fluid mb-3" src="img/icon/election.jpg" alt="Icon">
-                    <h5 class="mb-3">Election</h5>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Doc/VOterlist final copy 31.12.20Kabakalan2020.pdf" class="newanchor" target="blank">Voter List</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Doc/ONLINE WARE RESERVATION.pdf" class="newanchor" target="blank">PanchayatResevation</a>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="https://himachal.nic.in/WriteReadData/l892s/6_l892s/54-Kasauli-78012393.pdf" class="newanchor" target="blank">KasauliPooling Booth</a>
-
-				    
-				    </div>
-                <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
-                    <img class="img-fluid mb-3" src="img/icon/icon-9 rti.jpg" alt="Icon">
-                    <h5 class="mb-3">Right To Information</h5>
-<h6 class="mb-3"><i class="far fa-check-circle text-primary me-3"></i><a href="Doc/RTi.pdf" class="newanchor" target="blank">Designated officer</a>
-	    
-				    
-                
-				    
-				    </div>
-            </div>
+    <!-- Downloads and formats -->
+    <section class="rp-section">
+        <div class="rp-section-heading">
+            <h2><i class="fa-solid fa-cloud-arrow-down"></i> Downloads, Formats & Quick Tools</h2>
+            <span class="rp-section-note">Applications, standard formats and useful links</span>
         </div>
-    </div>
-    <!-- Service End -->
 
-				   
-
-				    
-
-   
-
-
-   
-
-			
-			
-			
-			
-			
-			
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="membership-item position-relative">
-                        <img class="img-fluid" src="img/nrega.jpg" alt="">
-                        <h4 class="display-1">Nrega</h4>
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://nregastrep.nic.in/Netnrega/writereaddata/citizen_out/funddisreport_1311005_local_2223_.html" target="blank">Financial Statement</a></li>
-                        
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://nregastrep.nic.in/Netnrega/writereaddata/citizen_out/assetscreated_Out_2223_1311005193_03_ALL_ALL_local.html" target="blank">Ongoing Works</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://nregastrep.nic.in/Netnrega/writereaddata/citizen_out/assetscreated_Out_2223_1311005193_05_ALL_ALL_local.html" target="blank">Completed works</a></li>
-                      
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://nrega.nic.in/netnrega/state_html/emuster_wagelist_rpt.aspx?page=B&lflag=local&state_name=HIMACHAL+PRADESH&state_code=13&district_name=SOLAN&district_code=1311&Block_code=1311005&block_name=Solan&fin_year=2022-2023&Digest=Mh6y0i46beD6xMDryzeXZg" target="blank">Mustrolls</a></li>
-			
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://nrega.nic.in/netnrega/loginframegp.aspx?page=C&state_code=13&Digest=eyxaAy3p6ooorRkrAwshIg"target="blank">job Cards</a></li>
-
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://nrega.nic.in/netnrega/state_html/empspecifydays.aspx?page=P&lflag=local&state_name=HIMACHAL+PRADESH&state_code=13&district_name=SOLAN&district_code=1311&block_name=Solan&fin_year=2021-2022&Block_code=1311005&Digest=RMEb4e1xOb9Kk5HVvtnpfA" target="blank">Specific days Search</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="Gallary.html" target="blank">Images</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://nrega.nic.in/netnrega/citizen_html/converg_work_rpt.aspx?lflag=local&short_name=HP&state_code=13&state_name=HIMACHAL+PRADESH&page=B&Block_code=1311005&Block_name=Solan&district_name=SOLAN&district_code=1311&fin_year=2021-2022&Digest=ZMyA16VWMJnA8zZtOl5oQw" target="blank">Works under convergence</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://bhuvan-app2.nrsc.gov.in/mgnrega/mgnrega_phase2.php">Geo MGNREGA</a></li>
-
-
-
-			
-						
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="membership-item position-relative">
-                        <img class="img-fluid" src="img/sbm.jpg" alt="">
-                        <h1 class="display-1">SBM</h1>
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://swachhbharatmission.gov.in/SBMCMS/guidelines.htm" target="blank">SBM Guidline</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://jalshakti-ddws.gov.in/letters-circulars-all?title=&category_tid=2305" target="blank">Circular & Letter</a></li>
-																  
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://sbm.gov.in/sbmreport/Report/Physical/SBM_TargetVsAchievementWithout1314.aspx">IHHL</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://www.google.com/search?q=twin+pit+toilet+design&oq=twin+pit&aqs=chrome.1.69i57j0i512l9.5635j0j15&sourceid=chrome&ie=UTF-8#fpstate=ive&vld=cid:6e899462,vid:I7kIzNXD5Kc">Twin Pit Video</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://www.google.com/search?q=greywater+management+in+hindi&sxsrf=ALiCzsavbr_IcKGleVOiLRaat8gG-w05bA:1669648839694&source=lnms&tbm=vid&sa=X&ved=2ahUKEwjOhPXPltH7AhUeTGwGHXbBDEsQ_AUoAnoECAEQBA&biw=1215&bih=527&dpr=1.13#fpstate=ive&vld=cid:7ba9a0c4,vid:r3gDVF-5v4k">GrayWater management</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="Gallary.html" target="blank">Images</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="#" target="blank">Cummulative</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="#" target="blank"></a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="#" target="blank"></a></li>
-
-
-
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="membership-item position-relative">
-                        <img class="img-fluid" src="img/awas.jpg" alt="">
-                        <h1 class="display-1">Awwas</h1>
-<li><i class="fa fa-check text-primary me-3"></i><a href="https://pmayg.nic.in/netiay/home.aspx" target="blank">PMAYG Website</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="#">MMAY</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="#">Benificiary</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="Gallary.html">Images</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="SuccessStory.html" target="blank">Success Story</a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="#" target="blank"></a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="#" target="blank"></a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="#" target="blank"></a></li>
-<li><i class="fa fa-check text-primary me-3"></i><a href="#" target="blank"></a></li>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Membership End -->
-
- <!-- Institutions Start -->
-    <div class="container-xxl bg-primary facts my-5 py-5 wow fadeInUp" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.1s">
-                    <i class="fa fa-paw fa-3x text-primary mb-3"></i>
-                    <h1 class="text-white mb-2" data-toggle="counter-up">    8</h1>
-                    <p class="text-white mb-0"><a href="Goshwara.html" target="blank">Villages</a></p>
-                </div>
-                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.3s">
-                    <i class="fa fa-users fa-3x text-primary mb-3"></i>
-                    <h1 class="text-white mb-2" data-toggle="counter-up"> 1219</h1>
-									<p class="text-white mb-0"><a href="Goshwara.html" target="blank">Polulation</a></p>
-					      
-                </div>
-                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.5s">
-                    <i class="fa fa-university fa-3x text-primary mb-3"></i>
-                    <h1 class="text-white mb-2" data-toggle="counter-up">00004</h1>
-		<p class="text-white mb-0"><a href="school.html" target="blank">Total GPS</a></p>
-					      
-					     
-                </div>
-                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.7s">
-                    <i class="fa fa-university fa-3x text-primary mb-3"></i>
-                    <h1 class="text-white mb-2" data-toggle="counter-up"><a href="gms.html" target="blank">00001</a></h1>
-                    <p class="text-white mb-0"><a href="gms.html" target="blank">Total GMS</a></p>
-                </div>
-				<div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.7s">
-                    <i class="fa fa-child fa-3x text-primary mb-3"></i>
-                    <h1 class="text-white mb-2"  data-toggle="counter-up">00003<a href="anganwadi.html" target="blank"></a></h1>
-                    <p class="text-white mb-0"><a href="anganwadi.html" target="blank">Total Aaganwadi</a></p>
-                </div> 
-				
-				<div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.7s">
-                    <i class="fa fa-shield-alt fa-3x text-primary mb-3"></i>
-                    <h1 class="text-white mb-2" data-toggle="counter-up">00001</h1>
-                    <p class="text-white mb-0">Community Bhawan</p>
-                </div>
-				
-				<div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.7s">
-                    <i class="fa fa-hospital fa-3x text-primary mb-3"></i>
-                    <h1 class="text-white mb-2" data-toggle="counter-up">00001</h1>
-                    <p class="text-white mb-0">Vetnery Dispensary</p>
-                </div>
-				
-				<div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.7s">
-                    <i class="fa fa-hospital fa-3x text-primary mb-3"></i>
-                    <h1 class="text-white mb-2" data-toggle="counter-up">00001</h1>
-                    <p class="text-white mb-0">Sub-Health centre</p>
-                </div>
-				
-				
-				
-            </div>
-        </div>
-    </div>
-    <!-- institution End -->									  
-									  
-									  
-
-    <!-- Testimonial Start -->
-    <div class="container-xxl py-5">
-        <div class="container">
-            <h1 class="display-5 text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">Meet the team</h1>
-            <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
-                <div class="testimonial-item text-center">
-                    <img class="img-fluid rounded-circle border border-2 p-2 mx-auto mb-4" src="img/.jpg" style="width: 100px; height: 100px;">
-                    <div class="testimonial-text rounded text-center p-4">
-                        <p>----</p>
-                        <h5 class="mb-1">---n</h5>
-                        <span class="fst-italic">Gram Panchayat Kabakalan</span>
-						<h6 class="mb-1">Mob-  </h6>
-
-                    </div>
-                </div>
-                <div class="testimonial-item text-center">
-                    <img class="img-fluid rounded-circle border border-2 p-2 mx-auto mb-4" src="img/testimonial-2.jpg" style="width: 100px; height: 100px;">
-                    <div class="testimonial-text rounded text-center p-4">
-                        <p>Mr. Raj Kumar</p>
-                        <h5 class="mb-1">Up-Pradhan</h5>
-                        <span class="fst-italic">Gram Panchayat Kabakalan</span>
-						 <h6 class="mb-1">Mob- 8219163457 </h6>
-
-						
-                    </div>
-                </div>
-                <div class="testimonial-item text-center">
-                    <img class="img-fluid rounded-circle border border-2 p-2 mx-auto mb-4" src="img/testimonial-3.png" style="width: 100px; height: 100px;">
-                    <div class="testimonial-text rounded text-center p-4">
-                        <p>Mr. Pradeep Kumar</p>
-                        <h5 class="mb-1">Panchayat Secretary</h5>
-                        <span class="fst-italic">Gram Panchayat Kabakalan</span>
-                        <h6 class="mb-1">Mob- 9817893816 </h6>
-
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Testimonial End -->
-
-
-    <!-- Footer Start -->
-    <div class="container-fluid footer bg-dark text-light footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container py-5">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-light mb-4">Visit to</h5>
-                    <a class="btn btn-link" href="https://planning.hp.gov.in/plgrdpdiv.aspx" target="blank">Planing Schemes</a>
-	                  <a class="btn btn-link" href="http://lad.hp.gov.in/solan" target="blank">LAD</a>
-
-                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>gpkabasolan@gmail.com</p>
-                    <div class="d-flex pt-2">
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-outline-light btn-social" href="https://www.youtube.com/@Deeptechlearning" target="_blank"><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-light mb-4">Visit To -</h5>
-                    <a class="btn btn-link" href="https://www.panchayat.gov.in/en/web/ministry-of-panchayati-raj-2/" target="blank">MoPR</a>
-                    <a class="btn btn-link" href="https://hppanchayat.nic.in/" target="blank">HP Panchayat</a>
-                    <a class="btn btn-link" href="https://rural.nic.in/en" target="blank">MoRD</a>
-                    <a class="btn btn-link" href="https://himaajeevika.com/" target="blank">HP SRLM</a>
-                    <a class="btn btn-link" href="https://jalshakti-ddws.gov.in/" target="blank">DWSS</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-light mb-4">Popular Links</h5>
-                    <a class="btn btn-link" href="https://imageresizer.com/">Image Resizer</a>
-                    <a class="btn btn-link" href="http://updes.up.nic.in/esd/font_converter/index.html">Font Converter</a>
-                    <a class="btn btn-link" href="https://freetts.com/">text to speech</a>
-                    <a class="btn btn-link" href="https://www.google.com/search?q=google+translate+english+to+hindi&oq=go&aqs=chrome.0.69i59j69i57j35i39j69i60l5.1819j0j4&sourceid=chrome&ie=UTF-8">Google Translate</a>
-                    <a class="btn btn-link" href="https://cloud.google.com/text-to-speech">text to speech</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5 class="text-light mb-4">Usefull Tools</h5>
-                    <a class="btn btn-link" href="https://www.ipvoid.com/base64-to-mp3/">speech to mp3</a>
-					 <a class="btn btn-link" href="https://www.imagetotext.info/">Image to text</a>
-					 
-		<a class="btn btn-link" href ="https://services.gst.gov.in/services/searchtp">GST Finder</a>
-					 
-
-                   
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="copyright">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        &copy; <a class="border-bottom" href="https://deepwebcoder.github.io/pkweb">https://deepwebcoder.github.io/pkweb</a>, 
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
-                        Designed By <a class="border-bottom" href="#">Pradeep Kumar</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Footer End -->
-
-
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
-
-
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="lib/lightbox/js/lightbox.min.js"></script>
-
-    <!-- Template Javascript -->
-    <script src="js/main.js"></script>
-</body>
-
-</html>
+        <div class="rp-grid-main">
+            <article class="rp-card">
+                <div class="rp-card-header"><i class="fa-solid fa-file-arrow-down"></i> Download Application</div>
+                <nav class="rp-links rp-download-list">
+                    <a class="rp-link" href="downloads/NregafileIndex.pdf" target="_blank" rel="noopener">MGNREGA File Index</a>
+                    <a class="rp-link" href="downloads/familyenterapp.pdf" target="_blank" rel="noopener">Family Registration / Entry Application</a>
+                    <a class="rp-link" href="downloads/family sapration app and affidavit.pdf" target="_blank" rel="noopener">Family Separation Application with Affidavit</a>
+                    <a class="rp-link" href="downloads/DeletionfromPariwarragister.pdf" target="_blank" rel="noopener">Deletion from Pariwar Register</a>
+                    <a class="rp-link" href="downloads/SCOBCHousingSubsidy.pdf" target="_blank" rel="
